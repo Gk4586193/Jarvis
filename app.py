@@ -59,6 +59,9 @@ def clean_response(text: str) -> str:
 
 def ask_jarvis(user_text):
     try:
+        if GEMINI_API_KEY == "dummy_key_for_testing":
+            return "Sir, कृपया पहले Secrets में GEMINI_API_KEY add करें।"
+        
         response = model.generate_content(build_prompt(user_text))
         return clean_response(response.text or "")
     except Exception as e:
