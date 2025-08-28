@@ -1,15 +1,32 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <title>Jarvis</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jarvis AI</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 12px; }
+    #chat { height: 400px; overflow-y: auto; border: 1px solid #aaa; padding: 10px; background:#fff; }
+    #controls { margin-top: 8px; display:flex; gap:8px; align-items:center; }
+    input#userInput { flex:1; padding:8px; }
+    button { padding:8px 12px; }
+    .user { margin:6px 0; color:#1a1a1a; }
+    .jarvis { margin:6px 0; color:#0b5fff; }
+    #micStatus { margin-top:6px; color:#555; }
+  </style>
 </head>
 <body>
-  <h2>🧠 Jarvis Assistant</h2>
+  <h2>🤖 Jarvis Assistant</h2>
   <div id="chat"></div>
-  <input id="userInput" type="text" placeholder="Type your message..." />
-  <button onclick="sendMessage()">Send</button>
+
+  <div id="controls">
+    <input id="userInput" placeholder="Type here or speak..." />
+    <button onclick="sendTextFromInput('userInput')">Send</button>
+    <button onclick="sendInterrupt()">Interrupt</button>
+  </div>
+
+  <p id="micStatus">Mic: Standby</p>
+
   <script src="/static/script.js"></script>
 </body>
 </html>
